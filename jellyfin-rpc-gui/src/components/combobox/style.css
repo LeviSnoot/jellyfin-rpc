@@ -134,3 +134,10 @@
   margin-left: auto;
   color: var(--secondary-color-5);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .dx-combobox-list[data-state="open"],
+  .dx-combobox-list[data-state="closed"] {
+    animation: none;
+  }
+}

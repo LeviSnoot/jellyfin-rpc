@@ -1,38 +1,36 @@
 :root {
-  --bg: hsl(225, 0%, 8%);
-  --panel: hsl(220, 0%, 14%);
-  --panel-2: hsl(223, 0%, 17%);
-  --border: hsl(225, 0%, 26%);
-  --text: hsl(210, 0%, 87%);
-  --muted: hsl(214, 0%, 61%);
-  --accent: hsl(285, 46%, 56%);
-  --accent-2: hsl(195, 100%, 43%);
-  --ok: hsl(139, 47%, 44%);
-  --warn: hsl(38, 96%, 54%);
-  --err: hsl(359, 83%, 59%);
+  --bg: var(--dark, hsl(225, 0%, 8%)) var(--light, hsl(225, 0%, 95%));
+  --panel: var(--dark, hsl(220, 0%, 14%)) var(--light, hsl(220, 0%, 100%));
+  --panel-2: var(--dark, hsl(223, 0%, 17%)) var(--light, hsl(223, 0%, 94%));
+  --border: var(--dark, hsl(225, 0%, 26%)) var(--light, hsl(225, 0%, 80%));
+  --text: var(--dark, hsl(210, 0%, 87%)) var(--light, hsl(210, 0%, 18%));
+  --muted: var(--dark, hsl(214, 0%, 61%)) var(--light, hsl(214, 0%, 45%));
+  --accent: var(--dark, hsl(285, 46%, 56%)) var(--light, hsl(285, 55%, 47%));
+  --accent-2: var(--dark, hsl(195, 100%, 43%)) var(--light, hsl(200, 90%, 40%));
+  --ok: var(--dark, hsl(139, 47%, 44%)) var(--light, hsl(139, 55%, 32%));
+  --warn: var(--dark, hsl(38, 96%, 54%)) var(--light, hsl(38, 90%, 32%));
+  --err: var(--dark, hsl(359, 83%, 59%)) var(--light, hsl(359, 70%, 42%));
 
-  /* Force the dioxus-components token ramp into our dark palette */
-  --dark: initial;
-  --light: ;
-  --primary-color: hsl(225, 0%, 8%);
-  --primary-color-1: hsl(225, 0%, 12%);
-  --primary-color-2: hsl(216, 0%, 14%);
-  --primary-color-3: hsl(220, 0%, 16%);
-  --primary-color-4: hsl(223, 0%, 18%);
-  --primary-color-5: hsl(223, 0%, 21%);
-  --primary-color-6: hsl(223, 0%, 25%);
-  --primary-color-7: hsl(225, 0%, 30%);
-  --secondary-color: hsl(210, 0%, 87%);
-  --secondary-color-1: hsl(210, 0%, 87%);
-  --secondary-color-2: hsl(214, 0%, 85%);
-  --secondary-color-3: hsl(218, 0%, 80%);
-  --secondary-color-4: hsl(210, 0%, 87%);
-  --secondary-color-5: hsl(214, 0%, 61%);
-  --secondary-color-6: hsl(0, 0%, 82%);
+  /* The dioxus-components token ramp, paired with this palette in both themes */
+  --primary-color: var(--dark, hsl(225, 0%, 8%)) var(--light, hsl(225, 0%, 96%));
+  --primary-color-1: var(--dark, hsl(225, 0%, 12%)) var(--light, hsl(225, 0%, 93%));
+  --primary-color-2: var(--dark, hsl(216, 0%, 14%)) var(--light, hsl(216, 0%, 98%));
+  --primary-color-3: var(--dark, hsl(220, 0%, 16%)) var(--light, hsl(220, 0%, 95%));
+  --primary-color-4: var(--dark, hsl(223, 0%, 18%)) var(--light, hsl(223, 0%, 92%));
+  --primary-color-5: var(--dark, hsl(223, 0%, 21%)) var(--light, hsl(223, 0%, 89%));
+  --primary-color-6: var(--dark, hsl(223, 0%, 25%)) var(--light, hsl(223, 0%, 84%));
+  --primary-color-7: var(--dark, hsl(225, 0%, 30%)) var(--light, hsl(225, 0%, 77%));
+  --secondary-color: var(--dark, hsl(210, 0%, 87%)) var(--light, hsl(210, 0%, 18%));
+  --secondary-color-1: var(--dark, hsl(210, 0%, 87%)) var(--light, hsl(210, 0%, 15%));
+  --secondary-color-2: var(--dark, hsl(214, 0%, 85%)) var(--light, hsl(214, 0%, 22%));
+  --secondary-color-3: var(--dark, hsl(218, 0%, 80%)) var(--light, hsl(218, 0%, 30%));
+  --secondary-color-4: var(--dark, hsl(210, 0%, 87%)) var(--light, hsl(210, 0%, 18%));
+  --secondary-color-5: var(--dark, hsl(214, 0%, 61%)) var(--light, hsl(214, 0%, 45%));
+  --secondary-color-6: var(--dark, hsl(0, 0%, 82%)) var(--light, hsl(220, 0%, 30%));
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: var(--dark, dark) var(--light, light);
   scrollbar-color: var(--primary-color-7) transparent;
 }
 
@@ -116,7 +114,8 @@ textarea {
   text-decoration: none;
 }
 
-.version-footer a:hover {
+.version-footer a:hover,
+.version-footer a:focus-visible {
   color: var(--secondary-color-1);
 }
 
@@ -168,12 +167,12 @@ textarea {
 
 .app .banner.error {
   border-color: var(--err);
-  color: hsl(359, 100%, 77%);
+  color: var(--dark, hsl(359, 100%, 77%)) var(--light, hsl(359, 70%, 35%));
 }
 
 .app .banner.ok {
   border-color: var(--ok);
-  color: hsl(138, 54%, 68%);
+  color: var(--dark, hsl(138, 54%, 68%)) var(--light, hsl(139, 55%, 30%));
 }
 
 .content {
@@ -247,8 +246,11 @@ textarea {
   flex: 1;
   min-width: 0;
   font: inherit;
+}
+
+.input-row>input.mono {
   font-family: "Spline Sans Mono Variable", ui-monospace, monospace;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .toggle {
@@ -291,7 +293,7 @@ textarea {
 }
 
 .result.error {
-  color: hsl(359, 100%, 77%);
+  color: var(--dark, hsl(359, 100%, 77%)) var(--light, hsl(359, 70%, 35%));
 }
 
 .button-editor {
@@ -337,6 +339,16 @@ textarea {
 
 .result-row:hover {
   background-color: var(--primary-color-5);
+}
+
+.thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-color-3);
+  color: var(--muted);
 }
 
 .sim {
@@ -507,7 +519,7 @@ textarea {
   top: 100%;
   margin-top: 6px;
   z-index: 10;
-  background: hsl(220, 8%, 7%);
+  background: var(--dark, hsl(220, 8%, 7%)) var(--light, hsl(223, 10%, 94%));
   color: var(--text);
   padding: 6px 10px;
   border-radius: 4px;

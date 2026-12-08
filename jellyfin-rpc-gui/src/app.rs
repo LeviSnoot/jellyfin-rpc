@@ -1,4 +1,5 @@
 use dioxus::prelude::*;
+use dioxus_icons::lucide::{Monitor, Moon, Sun};
 
 use crate::{
     agent::{AgentHandle, AgentStatus, Command},
@@ -7,6 +8,7 @@ use crate::{
         TabTrigger, Tabs,
     },
     form::Form,
+    prefs::{self, Theme},
     tray::{status_text, use_tray},
     ui::{
         discord::DiscordTab,
@@ -136,10 +138,20 @@ pub fn App() -> Element {
 
     use_tray(agent.clone(), status);
 
+    let mut theme = use_signal(prefs::load_theme);
+    use_effect(move || {
+        document::eval(match theme() {
+            Theme::System => "document.documentElement.removeAttribute('data-theme')",
+            Theme::Light => "document.documentElement.setAttribute('data-theme', 'light')",
+            Theme::Dark => "document.documentElement.setAttribute('data-theme', 'dark')",
+        });
+    });
+
     let mut tab = use_signal(|| Some("jellyfin".to_string()));
     let dirty = *form.read() != *saved.read();
     let current = status();
     let paused = current.paused;
+    let theme_label = theme().label();
 
     let (dot, text) = if current.config_error.is_some() || current.paused {
         ("dot warn", status_text(&current))
@@ -181,10 +193,26 @@ pub fn App() -> Element {
                         variant: BadgeVariant::Secondary,
                         style: "max-width: 100%; overflow: hidden;",
                         span { class: "{dot}" }
-                        span { class: "status-text", "{text}" }
+                        span { class: "status-text", title: "{text}", "{text}" }
                     }
                 }
                 div { class: "actions",
+                    Button {
+                        variant: ButtonVariant::Ghost,
+                        size: ButtonSize::Icon,
+                        title: "Theme: {theme_label}",
+                        aria_label: "Theme: {theme_label}. Activate to change",
+                        onclick: move |_| {
+                            let next = theme().next();
+                            theme.set(next);
+                            prefs::save_theme(next);
+                        },
+                        match theme() {
+                            Theme::System => rsx! { Monitor { size: "1rem" } },
+                            Theme::Light => rsx! { Sun { size: "1rem" } },
+                            Theme::Dark => rsx! { Moon { size: "1rem" } },
+                        }
+                    }
                     Button {
                         variant: ButtonVariant::Secondary,
                         onclick: move |_| pause_agent.send(Command::SetPaused(!paused)),

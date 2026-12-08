@@ -148,3 +148,9 @@
 .dx-tooltip-content[data-state="open"] {
   display: block;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .dx-tooltip-content {
+    animation: none;
+  }
+}

@@ -72,6 +72,7 @@ pub fn ImagesTab() -> Element {
                 TextField {
                     label: "Upload URL",
                     value: f.zipline_url.clone(),
+                    mono: true,
                     placeholder: "https://zipline.example.com/api/upload",
                     oninput: move |v| form.write().zipline_url = v,
                 }
@@ -84,6 +85,7 @@ pub fn ImagesTab() -> Element {
                 TextField {
                     label: "Expiry",
                     value: f.zipline_expiry.clone(),
+                    mono: true,
                     placeholder: "3d",
                     help: "Relative (s, m, h, d, w) such as 3d, or date=<RFC 3339 timestamp>.",
                     oninput: move |v| form.write().zipline_expiry = v,
@@ -91,6 +93,7 @@ pub fn ImagesTab() -> Element {
                 TextField {
                     label: "Name format",
                     value: f.zipline_format.clone(),
+                    mono: true,
                     oninput: move |v| form.write().zipline_format = v,
                 }
                 TextField {
@@ -102,16 +105,19 @@ pub fn ImagesTab() -> Element {
                 TextField {
                     label: "Compression type",
                     value: f.zipline_compression_type.clone(),
+                    mono: true,
                     oninput: move |v| form.write().zipline_compression_type = v,
                 }
                 TextField {
                     label: "Folder",
                     value: f.zipline_folder.clone(),
+                    mono: true,
                     oninput: move |v| form.write().zipline_folder = v,
                 }
                 TextField {
                     label: "Domain",
                     value: f.zipline_domain.clone(),
+                    mono: true,
                     oninput: move |v| form.write().zipline_domain = v,
                 }
                 Toggle {

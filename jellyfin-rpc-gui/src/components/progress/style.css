@@ -29,3 +29,9 @@
         transform: translateX(200%);
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .dx-progress[data-state='indeterminate'] .dx-progress-indicator {
+    animation: none;
+  }
+}

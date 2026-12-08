@@ -3,7 +3,7 @@ use jellyfin_rpc::MediaType;
 
 use crate::{
     app::AppState,
-    components::{Button, ButtonVariant, Label},
+    components::{Button, ButtonVariant},
     ui::widgets::{Section, StringList, TextField, Toggle},
     util::{blocking, client_for},
 };
@@ -39,10 +39,12 @@ pub fn JellyfinTab() -> Element {
 
         match out {
             Ok((sessions, users, libraries)) => {
+                let (users_n, libraries_n) = (users.len(), libraries.len());
                 result.set(Some(Ok(format!(
-                    "Connected. {} user(s), {} librar(ies), {sessions} active session(s).",
-                    users.len(),
-                    libraries.len()
+                    "Connected. {users_n} user{}, {libraries_n} {}, {sessions} active session{}.",
+                    if users_n == 1 { "" } else { "s" },
+                    if libraries_n == 1 { "library" } else { "libraries" },
+                    if sessions == 1 { "" } else { "s" },
                 ))));
                 state.users.set(users);
                 state.libraries.set(libraries);
@@ -61,6 +63,7 @@ pub fn JellyfinTab() -> Element {
                 label: "Server URL",
                 value: f.url.clone(),
                 placeholder: "https://jellyfin.example.com",
+                mono: true,
                 oninput: move |v| form.write().url = v,
             }
             TextField {
@@ -101,8 +104,11 @@ pub fn JellyfinTab() -> Element {
         }
         Section { title: "Blacklist",
             div { class: "field",
-                Label { html_for: "blacklist-types", "Media types that are never shown" }
-                div { id: "blacklist-types", class: "checks",
+                span { class: "dx-label", id: "blacklist-types-label", "Media types that are never shown" }
+                div {
+                    class: "checks",
+                    role: "group",
+                    aria_labelledby: "blacklist-types-label",
                     for (media_type, label) in BLACKLISTABLE {
                         Toggle {
                             key: "{label}",

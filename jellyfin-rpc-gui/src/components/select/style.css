@@ -124,3 +124,10 @@
   color: var(--secondary-color-5);
   font-size: 0.75rem;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .dx-select-list[data-state="open"],
+  .dx-select-list[data-state="closed"] {
+    animation: none;
+  }
+}

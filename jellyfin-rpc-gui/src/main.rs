@@ -11,6 +11,7 @@ mod app;
 mod components;
 mod embedded;
 mod form;
+mod prefs;
 mod tray;
 mod ui;
 mod util;
@@ -56,7 +57,11 @@ fn main() {
         .config
         .unwrap_or_else(|| get_config_path().expect("default config path couldn't be determined"));
 
-    let (builder, load_error) = if std::path::Path::new(&config_path).exists() {
+    // A first-time user has no config yet, so show them the window
+    // instead of hiding in the tray.
+    let config_exists = std::path::Path::new(&config_path).exists();
+
+    let (builder, load_error) = if config_exists {
         match ConfigBuilder::new().load(&config_path) {
             Ok(builder) => (builder, None),
             Err(err) => (ConfigBuilder::new(), Some(err.to_string())),
@@ -76,8 +81,9 @@ fn main() {
 
     let window = WindowBuilder::new()
         .with_title("Jellyfin-RPC")
-        .with_visible(args.show)
+        .with_visible(args.show || !config_exists)
         .with_inner_size(LogicalSize::new(1200.0, 820.0))
+        .with_min_inner_size(LogicalSize::new(940.0, 640.0))
         .with_window_icon(Icon::from_rgba(tray::icon_rgba(64), 64, 64).ok());
 
     let config = Config::new()

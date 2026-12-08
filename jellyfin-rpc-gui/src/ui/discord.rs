@@ -26,6 +26,7 @@ pub fn DiscordTab() -> Element {
             TextField {
                 label: "Application ID",
                 value: f.application_id.clone(),
+                mono: true,
                 placeholder: "1053747938519679018",
                 help: "Discord application whose name is shown as the activity name. Leave empty for the default.",
                 oninput: move |v| form.write().application_id = v,
@@ -92,6 +93,7 @@ pub fn DiscordTab() -> Element {
                                 TextField {
                                     label: "URL",
                                     value: button.url.clone(),
+                                    mono: true,
                                     placeholder: "https://example.com",
                                     oninput: move |v| form.write().buttons[i].url = v,
                                 }

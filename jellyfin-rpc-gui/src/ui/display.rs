@@ -173,6 +173,7 @@ fn DisplayEditor(kind: Kind) -> Element {
                     TextField {
                         label: "Placeholders",
                         value: d.list.clone(),
+                        mono: true,
                         placeholder: "genres, year",
                         help: "Comma separated placeholders appended to the default state line.",
                         oninput: move |v| kind.get_mut(&mut form.write()).list = v,
@@ -182,18 +183,21 @@ fn DisplayEditor(kind: Kind) -> Element {
                     TextField {
                         label: "Details (first line)",
                         value: d.details.clone(),
+                        mono: true,
                         onfocus: move |_| focus.set(Line::Details),
                         oninput: move |v| kind.get_mut(&mut form.write()).details = v,
                     }
                     TextField {
                         label: "State (second line)",
                         value: d.state.clone(),
+                        mono: true,
                         onfocus: move |_| focus.set(Line::State),
                         oninput: move |v| kind.get_mut(&mut form.write()).state = v,
                     }
                     TextField {
                         label: "Image text (hover text)",
                         value: d.image_text.clone(),
+                        mono: true,
                         onfocus: move |_| focus.set(Line::ImageText),
                         oninput: move |v| kind.get_mut(&mut form.write()).image_text = v,
                     }
@@ -220,6 +224,7 @@ fn DisplayEditor(kind: Kind) -> Element {
             TextField {
                 label: "Separator",
                 value: d.separator.clone(),
+                mono: true,
                 placeholder: "-",
                 help: "Replaces {{sep}}.",
                 oninput: move |v| kind.get_mut(&mut form.write()).separator = v,

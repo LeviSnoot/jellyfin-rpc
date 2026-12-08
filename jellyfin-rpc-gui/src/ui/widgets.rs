@@ -72,9 +72,12 @@ pub fn TextField(
     #[props(default)] help: String,
     #[props(default)] secret: bool,
     #[props(default)] number: bool,
+    #[props(default)] mono: bool,
     #[props(default)] onfocus: EventHandler<()>,
 ) -> Element {
     let id = use_field_id();
+    let mono = mono || secret || number;
+    let mono_class = if mono { "mono" } else { "" };
     let mut reveal = use_signal(|| false);
     let kind = if number {
         "number"
@@ -90,6 +93,7 @@ pub fn TextField(
             div { class: "input-row",
                 Input {
                     id: "{id}",
+                    class: "{mono_class}",
                     r#type: "{kind}",
                     value: "{value}",
                     placeholder: "{placeholder}",

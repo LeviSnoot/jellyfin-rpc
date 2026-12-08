@@ -1,5 +1,7 @@
 use dioxus::prelude::*;
-use dioxus_icons::lucide::ChevronRight;
+use dioxus_icons::lucide::{
+    Book, BookHeadphones, ChevronRight, Clapperboard, Folder, Image as ImageIcon, Music, Tv,
+};
 use jellyfin_rpc::{
     fetch_application_name, LibraryFolder, MediaType, NowPlayingItem, PresencePreview,
     PreviewActivityType, StatusType, DEFAULT_APPLICATION_ID,
@@ -370,6 +372,7 @@ pub fn PreviewPanel() -> Element {
                             r#type: "text",
                             value: "{query}",
                             placeholder: "Search your library",
+                            aria_label: "Search your library",
                             oninput: move |e: FormEvent| query.set(e.value()),
                             onkeydown: move |e: KeyboardEvent| {
                                 if e.key() == Key::Enter {
@@ -388,7 +391,7 @@ pub fn PreviewPanel() -> Element {
                         options: vec![
                             (String::new(), "All".to_string()),
                             ("movie".to_string(), "Movies".to_string()),
-                            ("episode".to_string(), "Episodes".to_string()),
+                            ("episode".to_string(), "TV Shows".to_string()),
                             ("music".to_string(), "Music".to_string()),
                             ("audiobook".to_string(), "Audiobooks".to_string()),
                             ("book".to_string(), "Books".to_string()),
@@ -428,6 +431,7 @@ pub fn PreviewPanel() -> Element {
                                     title: folder.name.clone(),
                                     subtitle: folder_subtitle(&folder, nav.read().is_empty()),
                                     image: thumbnail_url(&base_url, &folder.id),
+                                    media_type: None,
                                     folder: true,
                                     onselect: {
                                         let folder = folder.clone();
@@ -441,6 +445,7 @@ pub fn PreviewPanel() -> Element {
                                     title: item.name.clone(),
                                     subtitle: format!("{} {}", item.media_type, subtitle(&item)),
                                     image: thumbnail_url(&base_url, &image_id(&item)),
+                                    media_type: Some(item.media_type),
                                     active: selected().as_ref().is_some_and(|s| s.id == item.id),
                                     onselect: {
                                         let item = item.clone();
@@ -527,7 +532,23 @@ fn ResultRow(
     onselect: EventHandler<()>,
     #[props(default)] active: bool,
     #[props(default)] folder: bool,
+    media_type: Option<MediaType>,
 ) -> Element {
+    let mut image_failed = use_signal(|| false);
+
+    let fallback = if folder {
+        rsx! { Folder { size: "1.2rem" } }
+    } else {
+        match media_type {
+            Some(MediaType::Movie) => rsx! { Clapperboard { size: "1.2rem" } },
+            Some(MediaType::Episode | MediaType::LiveTv) => rsx! { Tv { size: "1.2rem" } },
+            Some(MediaType::Music) => rsx! { Music { size: "1.2rem" } },
+            Some(MediaType::Book) => rsx! { Book { size: "1.2rem" } },
+            Some(MediaType::AudioBook) => rsx! { BookHeadphones { size: "1.2rem" } },
+            _ => rsx! { ImageIcon { size: "1.2rem" } },
+        }
+    };
+
     rsx! {
         Item {
             variant: if active { ItemVariant::Muted } else { ItemVariant::Default },
@@ -537,12 +558,18 @@ fn ResultRow(
             tabindex: "0",
             onclick: move |_| onselect.call(()),
             onkeydown: move |e: KeyboardEvent| {
-                if e.key() == Key::Enter {
+                let key = e.key();
+                if key == Key::Enter || key == Key::Character(" ".to_string()) {
+                    e.prevent_default();
                     onselect.call(());
                 }
             },
             ItemMedia { variant: ItemMediaVariant::Image,
-                img { src: "{image}" }
+                if image_failed() {
+                    div { class: "thumb-fallback", {fallback} }
+                } else {
+                    img { src: "{image}", alt: "", onerror: move |_| image_failed.set(true) }
+                }
             }
             ItemContent {
                 ItemTitle { "{title}" }
@@ -626,12 +653,12 @@ pub fn PresenceCard(preview: PresencePreview, app_name: String) -> Element {
             div { class: "card-head", "{verb} {app_name}" }
             div { class: "card-body",
                 div { class: "art",
-                    img { class: "large", src: "{image}" }
+                    img { class: "large", src: "{image}", alt: "" }
                     if !image_title.is_empty() {
                         div { class: "tip", "{image_title}" }
                     }
                     if let Some(small) = &preview.small_image_url {
-                        img { class: "small", src: "{small}" }
+                        img { class: "small", src: "{small}", alt: "" }
                         if let Some(text) = &preview.small_image_text {
                             div { class: "tip small-tip", "{text}" }
                         }
