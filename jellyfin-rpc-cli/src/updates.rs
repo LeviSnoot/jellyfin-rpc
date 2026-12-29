@@ -33,6 +33,7 @@ fn get_latest_github() -> Result<String, reqwest::Error> {
         .url()
         .as_str()
         .trim_start_matches("https://github.com/LeviSnoot/jellyfin-rpc/releases/tag/")
+        .trim_start_matches('v')
         .to_string();
     Ok(url)
 }

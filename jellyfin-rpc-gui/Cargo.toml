@@ -1,6 +1,6 @@
 [package]
 name         = "jellyfin-rpc-gui"
-version      = "1.4.0"
+version      = "1.4.1"
 edition      = "2021"
 description  = "Tray agent and GUI for configuring Jellyfin-RPC"
 license      = "GPL-3.0-or-later"
@@ -29,13 +29,14 @@ version = "0.7"
 
 [dependencies.dioxus-primitives]
 git = "https://github.com/DioxusLabs/components"
+rev = "9a758255ea26e2b20c8cecf4c1c946feb9e71da7"
 
 [dependencies.dioxus-icons]
 version = "0.1"
 
 [dependencies.clap]
 features = ["derive"]
-version  = "4.5"
+version  = "4.6"
 
 [dependencies.sysinfo]
 version          = "0.40"

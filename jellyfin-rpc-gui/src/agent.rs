@@ -21,6 +21,7 @@ const DISCORD_PROCESSES: &[&str] = &[
     "discordptb",
     "discordcanary",
     "discorddevelopment",
+    "discord-phoenix",
 ];
 
 /// A library item sent to discord instead of the live session, to test a configuration.

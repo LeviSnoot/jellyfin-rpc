@@ -44,7 +44,7 @@ jobs:
       - name: Install dx
         uses: taiki-e/install-action@v2
         with:
-          tool: dioxus-cli@0.7.10
+          tool: dioxus-cli@0.7.12
 
       - name: Bundle GUI
         run: dx bundle --release --package-types deb --package-types rpm --package-types appimage --package jellyfin-rpc-gui
@@ -174,7 +174,7 @@ jobs:
       - name: Install dx
         uses: taiki-e/install-action@v2
         with:
-          tool: dioxus-cli@0.7.10
+          tool: dioxus-cli@0.7.12
 
       - name: Bundle GUI
         run: dx bundle --release --package-types msi --package-types nsis --package jellyfin-rpc-gui
@@ -227,7 +227,7 @@ jobs:
       - name: Install dx
         uses: taiki-e/install-action@v2
         with:
-          tool: dioxus-cli@0.7.10
+          tool: dioxus-cli@0.7.12
 
       - name: Install llvm-tools
         run: rustup component add llvm-tools
@@ -278,7 +278,7 @@ jobs:
       - name: Install dx
         uses: taiki-e/install-action@v2
         with:
-          tool: dioxus-cli@0.7.10
+          tool: dioxus-cli@0.7.12
 
       - name: Install llvm-tools
         run: rustup component add llvm-tools
